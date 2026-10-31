@@ -9,6 +9,12 @@ body {
   padding: 20px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .blink {
   display: inline-block;
   animation: blink 1s step-start infinite;

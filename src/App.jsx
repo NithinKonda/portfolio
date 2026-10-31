@@ -1,4 +1,5 @@
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -16,7 +17,7 @@ const App = () => {
         <section id="home" className="pt-16 md:pt-20">
           <Home />
         </section>
-        <section id="about" className="pt-16 md:pt-30">
+        <section id="about" className="pt-16 md:pt-20">
           <About />
         </section>
         <section id="skills" className="pt-16 md:pt-20">
@@ -28,7 +29,7 @@ const App = () => {
         <section id="experience" className="pt-16 md:pt-20">
           <Experience />
         </section>
-        <section id="resume" className="pt-16 md:p-20">
+        <section id="resume" className="pt-16 md:pt-20">
           <Resume />
         </section>
         <section id="education" className="pt-16 md:pt-20">
@@ -37,6 +38,7 @@ const App = () => {
         <section id="contact" className="pt-16 md:pt-20">
           <Contact />
         </section>
+        <Footer />
       </div>
     </div>
   );

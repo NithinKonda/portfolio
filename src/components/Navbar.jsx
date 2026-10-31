@@ -9,16 +9,18 @@ const Navbar = () => {
     { href: "#skills", label: "Skills" },
     { href: "#projects", label: "Projects" },
     { href: "#experience", label: "Experience" },
+    { href: "#resume", label: "Resume" },
+    { href: "#education", label: "Education" },
     { href: "#contact", label: "Contact" },
   ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-black p-4 z-50">
       <div className="flex justify-between items-center">
-        <ul className="hidden md:flex space-x-6">
+        <ul className="hidden md:flex space-x-4 lg:space-x-6">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="hover:underline text-sm">
+              <a href={link.href} className="hover:underline text-xs lg:text-sm">
                 {link.label}
               </a>
             </li>
@@ -27,6 +29,8 @@ const Navbar = () => {
         <button
           className="md:hidden text-white focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isOpen ? (

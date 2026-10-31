@@ -5,7 +5,6 @@ import hfestLogo from '../assets/hfest23.png'
 import goodolLogo from '../assets/good-ol.png'
 import chessLogo from '../assets/chessy.jpg'
 import gitHubLogo from '../assets/github.svg'
-import gitIvertLogo from '../assets/gitinvert.png'
 
 const ragAscii = [
   "  .----------------.  ",
@@ -90,18 +89,18 @@ const Projects = () => {
   return (
     <div className="px-4 md:px-6">
       <div className="flex items-center mb-8 md:mb-12">
-        <h2 className="text-3xl md:text-6xl font-bold text-white mr-4 md:mr-8">Projects</h2>
-        <div className="flex-grow border-t-4 border-white"></div>
+        <h2 className="text-3xl md:text-5xl font-bold text-white mr-4 md:mr-8">Projects</h2>
+        <div className="flex-grow border-t-2 border-white"></div>
       </div>
       <div className="bg-black text-white py-4 md:py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="border border-white p-3 md:p-4 hover:bg-white hover:text-black transition-colors duration-300"
+              className="group border border-white p-3 md:p-4 hover:bg-white hover:text-black transition-colors duration-300"
             >
               {project.asciiArt ? (
-                <pre className="text-white text-[10px] md:text-xs font-mono leading-tight whitespace-pre mb-3 md:mb-4 p-2 bg-black border border-gray-700 hover:bg-white hover:text-black transition-colors duration-300">
+                <pre className="text-white text-[10px] md:text-xs font-mono leading-tight whitespace-pre mb-3 md:mb-4 p-2 bg-black border border-gray-700">
                   {project.asciiArt}
                 </pre>
               ) : (
@@ -113,27 +112,24 @@ const Projects = () => {
               )}
               <h2 className="text-base md:text-lg font-bold">{project.title}</h2>
               {project.tech && project.period && (
-                <p className="text-xs md:text-sm text-green-500 mb-1">{project.tech} | {project.period}</p>
+                <p className="text-xs md:text-sm text-green-500 group-hover:text-black transition-colors duration-300 mb-1">{project.tech} | {project.period}</p>
               )}
               <p className="text-xs md:text-sm mb-3 md:mb-4">{project.description}</p>
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center hover:text-black"
-              >
-                <img
-                  src={gitHubLogo}
-                  alt="GitHub Link"
-                  className="w-5 h-5 md:w-6 md:h-6 mr-2 hover:hidden"
-                />
-                <img
-                  src={gitIvertLogo}
-                  alt="GitHub Link"
-                  className="w-5 h-5 md:w-6 md:h-6 hidden hover:inline"
-                />
-                <span className="text-xs md:text-sm">{project.githubLink ? "View on GitHub" : "VS Code Marketplace Link"}</span>
-              </a>
+              {project.githubLink && (
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center"
+                >
+                  <img
+                    src={gitHubLogo}
+                    alt="GitHub Link"
+                    className="w-5 h-5 md:w-6 md:h-6 mr-2 group-hover:invert transition-all duration-300"
+                  />
+                  <span className="text-xs md:text-sm">View on GitHub</span>
+                </a>
+              )}
             </div>
           ))}
         </div>

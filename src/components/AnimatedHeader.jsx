@@ -6,19 +6,16 @@ const AnimatedHeader = () => {
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
-    const typeText = () => {
-      setDisplayedText((prev) => {
-        if (prev.length < text.length) {
-          return text.slice(0, prev.length + 1);
-        }
-        return prev;
-      });
-    };
+    if (displayedText.length >= text.length) {
+      return undefined;
+    }
 
-    const intervalId = setInterval(typeText, 300);
+    const timeoutId = setTimeout(() => {
+      setDisplayedText((prev) => text.slice(0, prev.length + 1));
+    }, 300);
 
-    return () => clearInterval(intervalId);
-  }, []);
+    return () => clearTimeout(timeoutId);
+  }, [displayedText, text]);
 
   useEffect(() => {
     const cursorInterval = setInterval(() => {
@@ -29,14 +26,14 @@ const AnimatedHeader = () => {
   }, []);
 
   return (
-    <div className="relative">
-      <div className="border-4 border-white p-4 inline-block">
-        <div className="text-6xl font-bold text-white font-mono relative">
+    <h1 aria-label="Nithin Konda" className="relative">
+      <span className="border-4 border-white p-4 inline-block">
+        <span aria-hidden="true" className="text-4xl sm:text-5xl md:text-6xl font-bold text-white font-mono relative">
           {displayedText}
           {cursorVisible && <span className="ml-1">|</span>}
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </h1>
   );
 };
 

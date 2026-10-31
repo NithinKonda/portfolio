@@ -1,8 +1,9 @@
-
+import AnimatedHeader from "../components/AnimatedHeader";
 
 const Home = () => {
   return (
-    <div>
+    <div className="px-4 md:px-6">
+      <AnimatedHeader />
     </div>
   );
 };
