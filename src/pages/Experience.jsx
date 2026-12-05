@@ -4,7 +4,7 @@ const Experience = () => {
   const experienceData = [
     {
       company: "Bank of America",
-      role: "Technilical Analyst",
+      role: "Technical Analyst",
       period: "Aug 2025 - Present",
       bullets: [
         "Provided production support by resolving deployment issues, server errors, and managing jobs, including tasks like monitoring services, restarting database servers, and ensuring system stability.",
